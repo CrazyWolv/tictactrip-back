@@ -1,20 +1,49 @@
 import * as http from "http";
 import dotenv from "dotenv";
 import { Router } from "./router";
+import { TokenController } from "./controllers/tokenController";
+import { JustifyTextController } from "./controllers/justifyTextController";
+import { AuthenticationMiddleware } from "./middlewares/authenticationMiddleware";
+import { AuthenticationService } from "./services/authenticationService";
+import { JustifyTextService } from "./services/justifyTextService";
+import { RateLimitService } from "./services/rateLimitService";
+import { readBody } from "./utils/readBody";
+import { Request, Response } from "./types";
 
 dotenv.config();
 
+const authService = new AuthenticationService();
+const rateLimitService = new RateLimitService();
+const justifyService = new JustifyTextService();
+
+const tokenController = new TokenController(authService);
+const justifyController = new JustifyTextController(
+  justifyService,
+  rateLimitService
+);
+const authMiddleware = new AuthenticationMiddleware(authService);
+
+const router = new Router(tokenController, justifyController, authMiddleware);
+
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
-const router = new Router();
 
 const server = http.createServer(async (req, res) => {
-  try {
-    // For now we don't parse body; the router / controllers will handle it later
-    await router.route(req as any, res as any);
-  } catch (err) {
-    console.error("Server error:", err);
-    res.writeHead(500, { "Content-Type": "application/json" });
-    res.end(JSON.stringify({ error: "Internal Server Error" }));
+  const typedReq = req as Request;
+  if (typedReq.method === "POST") {
+    try {
+      typedReq.body = await readBody(typedReq);
+    } catch {
+      res.writeHead(400, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ error: "Invalid JSON" }));
+      return;
+    }
+  }
+
+  await router.route(typedReq, res as Response);
+
+  // ✅ Ensure response ends even if a controller forgets
+  if (!res.writableEnded) {
+    res.end();
   }
 });
 
