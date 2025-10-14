@@ -2,7 +2,7 @@ import { RateLimitData } from "../types";
 
 export class RateLimitService {
   private readonly DAILY_LIMIT = 80000;
-  private usage: Map<string, RateLimitData> = new Map(); // email -> usage
+  private usage: Map<string, RateLimitData> = new Map(); // usage tied to the user mail
 
   checkRateLimitAndUpdate(email: string, wordCount: number): boolean {
     const today = new Date().toISOString().split("T")[0];
@@ -14,10 +14,12 @@ export class RateLimitService {
       return true;
     }
 
+    // only reject if over the limit
     if (userUsage.wordCount + wordCount > this.DAILY_LIMIT) {
-      return false; // only reject if over the limit
+      return false;
     }
 
+    // add current wordCount to the user already used wordCount
     userUsage.wordCount += wordCount;
     return true;
   }

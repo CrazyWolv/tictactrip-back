@@ -13,7 +13,7 @@ export class AuthenticationMiddleware {
       return;
     }
 
-    const token = authHeader.substring(7);
+    const token = authHeader.substring(7); // <- This will make sure to not take "Bearer" in "Bearer <token>"
     const email = this.AuthenticationService.validateToken(token);
 
     if (!email) {
