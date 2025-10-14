@@ -1,7 +1,7 @@
 import { IncomingMessage, ServerResponse } from "http";
 
 export interface Request<TBody = any> extends IncomingMessage {
-  body?: TBody; // now body can be any type or inferred per controller
+  body?: TBody;
   params?: Record<string, string>;
   user?: { email: string };
 }

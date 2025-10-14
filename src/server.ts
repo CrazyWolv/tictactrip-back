@@ -29,6 +29,12 @@ const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
 
 const server = http.createServer(async (req, res) => {
   const typedReq = req as Request;
+  if (typedReq.url === "/" && typedReq.method === "GET") {
+    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.end("Hello from TictacTrip Justify Text - server launched");
+    return;
+  }
+
   if (typedReq.method === "POST") {
     try {
       typedReq.body = await readBody(typedReq);
