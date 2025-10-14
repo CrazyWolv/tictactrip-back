@@ -115,7 +115,7 @@ npm run test:watch
 
 ### Authentification
 - Token unique par requête `/api/token`
-- Un email peut avoir plusieurs tokens
+- Un email = un token unique
 - Format : `Authorization: Bearer <token>`
 
 ---
