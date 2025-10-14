@@ -1,5 +1,10 @@
 import { Request, Response } from "../../src/types";
 
+/**
+ * Creates a mock request object with optional body, authorization header, and user information.
+ * @param options - An object containing optional body, authHeader, and user properties
+ * @returns A mock Request object
+ */
 export const createMockRequest = (options?: {
   body?: any;
   authHeader?: string;
@@ -14,7 +19,6 @@ export const createMockRequest = (options?: {
 
   if (options?.authHeader) {
     req.headers = { authorization: options.authHeader };
-    // ✅ automatically simulate decoded user for controllers
     if (options.authHeader.startsWith("Bearer ")) {
       req.user = { email: "test@example.com" };
     }
@@ -25,6 +29,10 @@ export const createMockRequest = (options?: {
   return req as Request;
 };
 
+/**
+ * Creates a mock response object with statusCode, headers, and body properties.
+ * @returns A mock Response object
+ */
 export const createMockResponse = () => {
   const res: any = {
     statusCode: 0,

@@ -1,7 +1,7 @@
 export class JustifyTextService {
   private readonly LINE_LENGTH = 80;
 
-  // Méthode pour justifier le texte en fonction de la longueur de ligne définie
+  // Method to justify the text based on the defined line length
   justify(text: string): string {
     const words = text.trim().split(/\s+/);
     const lines: string[] = [];
@@ -19,7 +19,7 @@ export class JustifyTextService {
       }
     }
 
-    // Dernière ligne non justifiée
+    // Last line not justified
     if (currentLine.length > 0) {
       lines.push(currentLine.join(" "));
     }
@@ -27,7 +27,7 @@ export class JustifyTextService {
     return lines.join("\n");
   }
 
-  // Méthode privée pour justifier une ligne en fonction de la longueur cible
+  // Private method to justify a line based on the target length
   private justifyLine(words: string[], targetLength: number): string {
     if (words.length === 1 && words[0].length > targetLength) return words[0];
 
@@ -47,7 +47,7 @@ export class JustifyTextService {
     return result;
   }
 
-  // Méthode pour compter le nombre de mots dans le texte
+  // Method to count the number of words in the text
   countWords(text: string): number {
     return text
       .trim()

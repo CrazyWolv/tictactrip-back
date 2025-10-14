@@ -2,9 +2,7 @@ import * as crypto from "crypto";
 
 export class AuthenticationService {
   private readonly SECRET = process.env.TOKEN_SECRET || "supersecret";
-
-  // Optional: cache token in memory for fast access
-  private tokens: Map<string, string> = new Map(); // token -> email
+  private tokens: Map<string, string> = new Map(); // token tied to an email
 
   generateToken(email: string): string {
     // deterministic token: HMAC of email with secret
