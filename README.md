@@ -239,13 +239,13 @@ heroku logs --tail
 ## ❓ FAQ
 
 **Q : Puis-je avoir plusieurs tokens ?**  
-R : Oui. Chaque appel à `/api/token` génère un nouveau token par adresse mail (un mail = un token).
+R : Non. Chaque appel à `/api/token` génère un token par adresse mail.
 
 **Q : Que se passe-t-il après 80 000 mots ?**  
 R : Vous recevez une erreur 402, réessayez le lendemain.
 
 **Q : Pourquoi pas Express ?**  
-R : Contrainte du projet : utiliser Node.js pur (module `http` natif).
+R : Contrainte du projet : utiliser Node.js pur (module `http` natif) et TypeScript.
 
 ---
 
