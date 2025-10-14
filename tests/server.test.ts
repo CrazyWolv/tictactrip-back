@@ -2,7 +2,6 @@ import * as http from "http";
 import { AddressInfo } from "net";
 
 // Server factory import instead of static server
-import { createServer } from "../src/server";
 import { RateLimitService } from "../src/services/rateLimitService";
 
 let testServer: http.Server;
