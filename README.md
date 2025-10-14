@@ -1,6 +1,6 @@
 # 📖 Justify API - Documentation
 
-Bienvenue sur la documentation de l'API de justification de texte !
+Bienvenue sur la documentation de tictactrip-back, une petite API de justification de texte !
 
 ---
 
